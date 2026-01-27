@@ -183,57 +183,59 @@
               </li>
             </ul>
           </li>
-
-          <!-- Users Management (Super Admin Only) -->
-          <li class="nav-item">
-            <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-users"></i>
-              <p>
-                Users
-                <i class="fas fa-angle-left right"></i>
-              </p>
-            </a>
-            <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>All Users</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Add New User</p>
-                </a>
-              </li>
-            </ul>
-          </li>
           @endif
 
-          <!-- Rooms Management -->
-          <li class="nav-item">
+@if(auth()->user()->isSuperAdmin())
+<li class="nav-item">
+    <a href="#" class="nav-link">
+        <i class="nav-icon fas fa-users"></i>
+        <p>
+            Users
+            <i class="fas fa-angle-left right"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <li class="nav-item">
             <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-bed"></i>
-              <p>
-                Rooms
-                <i class="fas fa-angle-left right"></i>
-              </p>
+                <i class="far fa-circle nav-icon"></i>
+                <p>All Users</p>
             </a>
-            <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>All Rooms</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Add New Room</p>
-                </a>
-              </li>
-            </ul>
-          </li>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>Add New User</p>
+            </a>
+        </li>
+    </ul>
+</li>
+@endif {{-- End Super Admin Check --}}
+
+@if(auth()->user()->isHotelAdmin())
+<li class="nav-item">
+    <a href="#" class="nav-link">
+        <i class="nav-icon fas fa-bed"></i>
+        <p>
+            Rooms
+            <i class="fas fa-angle-left right"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <li class="nav-item">
+            <a href="{{ route('rooms.index') }}" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>All Rooms</p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('rooms.create') }}" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>Add New Room</p>
+            </a>
+        </li>
+    </ul>
+</li>
+@endif {{-- End Hotel Admin Check --}}
 
           <!-- Bookings -->
           <li class="nav-item">
