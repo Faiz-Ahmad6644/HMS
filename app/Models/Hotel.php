@@ -126,4 +126,5 @@ class Hotel extends Model
     {
         return $query->where('admin_id', $adminId);
     }
+
 }

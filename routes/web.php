@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\RoomController;
 
 /*
 |--------------------------------------------------------------------------
@@ -87,4 +88,21 @@ Route::middleware('auth')->group(function () {
         //     Route::get('/reports', [AccountController::class, 'reports'])->name('accounts.reports');
         // });
     });
+    // This route is for showing the form
+
+Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
+
+Route::get('/rooms/create', [RoomController::class, 'create'])->name('rooms.create');
+Route::patch('/rooms/{room}/status', [RoomController::class, 'updateStatus'])->name('rooms.updateStatus');
+
+// This route is for saving the data (the "Submit" button)
+Route::post('/rooms/store', [RoomController::class, 'store'])->name('rooms.store');
+
+Route::delete('/rooms/{room}', [RoomController::class, 'destroy'])->name('rooms.destroy');
+
+// To show the edit form
+Route::get('/rooms/{room}/edit', [RoomController::class, 'edit'])->name('rooms.edit');
+
+// To handle the actual saving of data
+Route::put('/rooms/{room}', [RoomController::class, 'update'])->name('rooms.update');
 });
