@@ -36,6 +36,11 @@ class CheckHotelAccess
                 abort(403, 'You do not have access to this hotel.');
             }
         }
+        if($hoteld){
+            if(!$user->hasAccessToHotel($hotelId)){
+                abort(403, 'You do not have access to this hotel');
+            }
+        }
 
         return $next($request);
     }

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}">
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ asset('vendor/adminlte/dist/css/adminlte.min.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme@1.1.0/dist/select2-bootstrap4.min.css">
   @stack('styles')
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -170,13 +172,13 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('hotels.index') }}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>All Hotels</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('hotels.create') }}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Add New Hotel</p>
                 </a>
@@ -196,13 +198,13 @@
     </a>
     <ul class="nav nav-treeview">
         <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a href="{{route('users.index')}}" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
                 <p>All Users</p>
             </a>
         </li>
         <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a href="{{route('users.create')}}" class="nav-link">
                 <i class="far fa-circle nav-icon"></i>
                 <p>Add New User</p>
             </a>
@@ -238,6 +240,7 @@
 @endif {{-- End Hotel Admin Check --}}
 
           <!-- Bookings -->
+          @role('hotel-admin')
           <li class="nav-item">
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-calendar-check"></i>
@@ -248,21 +251,23 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('bookings.index') }}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>All Bookings</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('bookings.create') }}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>New Booking</p>
                 </a>
               </li>
             </ul>
           </li>
+          @endrole
 
           <!-- Customers/CRM -->
+          @role('hotel-admin')
           <li class="nav-item">
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-user-friends"></i>
@@ -273,21 +278,23 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{route('customers.index')}}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>All Customers</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{route('customers.create')}}" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Add Customer</p>
                 </a>
               </li>
             </ul>
           </li>
+          @endrole
 
           <!-- Vouchers -->
+          @role('admin')
           <li class="nav-item">
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-ticket-alt"></i>
@@ -311,7 +318,9 @@
               </li>
             </ul>
           </li>
+          @endrole
 
+         @role('admin')
           <!-- Accounts & Reports -->
           <li class="nav-item">
             <a href="#" class="nav-link">
@@ -340,6 +349,7 @@
                   <p>Reports</p>
                 </a>
               </li>
+              @endrole
             </ul>
           </li>
 
@@ -396,6 +406,7 @@
 <!-- ./wrapper -->
 
 <!-- jQuery -->
+
 <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
 <!-- jQuery UI 1.11.4 -->
 <script src="{{ asset('vendor/jquery-ui/jquery-ui.min.js') }}"></script>
@@ -407,6 +418,7 @@
 <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <!-- AdminLTE App -->
 <script src="{{ asset('vendor/adminlte/dist/js/adminlte.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 @stack('scripts')
 </body>
 </html>

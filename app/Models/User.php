@@ -23,6 +23,7 @@ class User extends Authenticatable
         'password',
         'hotel_id',
         'is_active',
+        
     ];
 
     /**
@@ -148,4 +149,5 @@ class User extends Authenticatable
     {
         return $query->role('hotel-admin');
     }
+   
 }
