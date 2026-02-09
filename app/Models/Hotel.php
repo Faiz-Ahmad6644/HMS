@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
+use App\Models\User;
 
 class Hotel extends Model
 {
@@ -55,10 +56,11 @@ class Hotel extends Model
 
     /**
      * Hotel Admin
+     * This version looks into the User table for the person linked to this hotel.
      */
     public function admin()
     {
-        return $this->belongsTo(User::class, 'admin_id');
+        return $this->hasOne(User::class, 'hotel_id');
     }
 
     /**
@@ -74,7 +76,7 @@ class Hotel extends Model
      */
     public function users()
     {
-        return $this->hasMany(User::class);
+        return $this->hasMany(User::class, 'hotel_id');
     }
 
     /**
@@ -93,22 +95,6 @@ class Hotel extends Model
         return $this->hasMany(Booking::class);
     }
 
-    /**
-     * Hotel customers
-     */
-    public function customers()
-    {
-        return $this->hasMany(Customer::class);
-    }
-
-    /**
-     * Hotel vouchers
-     */
-    public function vouchers()
-    {
-        return $this->hasMany(Voucher::class);
-    }
-
     // Scopes
 
     /**
@@ -118,13 +104,4 @@ class Hotel extends Model
     {
         return $query->where('is_active', true);
     }
-
-    /**
-     * Scope to get hotels by admin
-     */
-    public function scopeByAdmin($query, $adminId)
-    {
-        return $query->where('admin_id', $adminId);
-    }
-
 }

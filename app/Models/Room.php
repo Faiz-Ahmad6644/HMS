@@ -6,25 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Room extends Model
 {
-    // This allows Laravel to save data into these columns
-   protected $fillable = [
-    'hotel_id',
-    'room_number',
-    'type',
-    'price',
-    'floor',       
-    'status',
-];
+    protected $fillable = ['hotel_id', 'room_number', 'type', 'price', 'status'];
 
-    public function hotel()
+    // A Room can have MANY Bookings
+    public function bookings()
     {
-        return $this->belongsTo(Hotel::class);
+        return $this->hasMany(Booking::class);
     }
 
-    // Inside the Room class
-public function amenities()
-{
-    // This tells Laravel that Room and Amenity are linked via the pivot table
-    return $this->belongsToMany(Amenity::class);
-}
+    // A Room can have MANY Amenities (and vice versa)
+    public function amenities()
+    {
+        return $this->belongsToMany(Amenity::class);
+    }
 }

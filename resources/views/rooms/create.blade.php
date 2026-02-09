@@ -3,6 +3,15 @@
 @section('title', 'Add New Room')
 
 @section('content_header')
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
     <h1>Add New Room</h1>
 @stop
 
@@ -21,27 +30,28 @@
                     {{-- Room Number --}}
                     <div class="form-group">
                         <label>Room Number</label>
-                        <input type="text" name="room_number" class="form-control" placeholder="e.g. 101" required>
+                        <input type="text" name="room_number" class="form-control" placeholder="e.g. 101" required value="{{ old('room_number') }}">
                     </div>
-
-                    {{-- Room Type --}}
-                 <div class="form-group">
-    <label>Room Category</label>
-    <select name="type" class="form-control" required>
-        <option value="" disabled selected>Select Category</option>
-        <option value="Standard Room">Standard Room</option>
-        <option value="Deluxe Double">Deluxe Double</option>
-        <option value="Full Service Suite">Full Service Suite</option>
-    </select>
-</div>
 
                     {{-- Floor --}}
                     <div class="form-group">
                         <label>Floor</label>
-                        <input type="number" name="floor" class="form-control" placeholder="e.g. 1" required>
+                        <input type="number" name="floor" class="form-control" placeholder="e.g. 1" required value="{{ old('floor') }}">
                     </div>
 
-                    {{-- Amenities Section (Fetching from DB) --}}
+                    {{-- Room Type (FIXED NAME TO 'type') --}}
+                    <div class="form-group">
+                        <label>Room Type</label>
+                        <select name="type" class="form-control" required>
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="Single">Single</option>
+                            <option value="Double">Double</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                        <small class="text-muted">This matches the 'type' field required by your database.</small>
+                    </div>
+
+                    {{-- Amenities Section --}}
                     <div class="form-group">
                         <label>Room Amenities</label>
                         <div class="row border rounded p-3 bg-light">
@@ -65,7 +75,7 @@
                     {{-- Price --}}
                     <div class="form-group">
                         <label>Price per Night (Rs.)</label>
-                        <input type="number" name="price" class="form-control" step="0.01" placeholder="e.g. 5000" required>
+                        <input type="number" name="price" class="form-control" step="0.01" placeholder="e.g. 5000" required value="{{ old('price') }}">
                     </div>
 
                 </div>
@@ -82,7 +92,6 @@
 
 @section('css')
 <style>
-    /* Adding a little hover effect to make the amenities easier to select */
     .custom-control-label:hover {
         color: #007bff;
     }
