@@ -30,8 +30,7 @@ class BookingController extends Controller
 
         return view('bookings.index', compact('bookings'));
     }
-
-
+  
     /**
      * Show the form for creating a new booking with available rooms and customers.
      */
@@ -157,6 +156,7 @@ public function confirmStore(Request $request)
         return redirect()->route('bookings.index')->with('success', $message);
     }
 
+
     /**
      * Process manual guest check-out.
      */
@@ -193,4 +193,6 @@ public function show(Booking $booking)
     
     return view('bookings.show', compact('booking'));
 }
+
+
 }

@@ -17,6 +17,16 @@
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
+  @if(session()->has('impersonator_id'))
+    <div style="background-color: #ffc107; color: #000; padding: 10px; text-align: center; width: 100%; z-index: 9999; position: relative;">
+        <i class="fas fa-user-secret mr-2"></i>
+        <strong>Mode: Impersonating User</strong> ({{ auth()->user()->name }})
+        <a href="{{ route('admin.stopImpersonate') }}" class="btn btn-xs btn-danger ml-3" style="text-decoration: none; font-weight: bold;">
+            <i class="fas fa-sign-out-alt"></i> Return to Super Admin
+        </a>
+    </div>
+@endif
+
 
   <!-- Preloader -->
   <div class="preloader flex-column justify-content-center align-items-center">
