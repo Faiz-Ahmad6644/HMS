@@ -45,8 +45,7 @@ public function store(Request $request)
         'admin_name'   => 'required|string|max:255',
         'admin_email'  => 'required|email|unique:users,email',
         'password'     => 'required|min:8',
-        'logo'         => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        
+        'logo'         => 'nullable|image|mimes:jpeg,png,jpg|max:2048',        
     ]);
 
     // Handle Logo Upload
@@ -78,7 +77,7 @@ public function store(Request $request)
         'email'     => $request->admin_email,
         'password'  => \Illuminate\Support\Facades\Hash::make($request->password),
         'hotel_id'  => $hotel->id,
-        // 'role' => 'hotel-admin', // REMOVE OR COMMENT OUT THIS LINE
+        // 'role' => 'hotel-admin', 
         'is_active' => 1,
     ]);
 
@@ -100,7 +99,6 @@ public function edit(Hotel $hotel)
     $hotel->load('admin');
     return view('hotels.edit', compact('hotel'));
 }
-
 /**
  * Update the hotel in the database.
  */
@@ -245,6 +243,7 @@ public function editUser(\App\Models\User $user)
     return view('users.edit', compact('user', 'hotels', 'roles'));
 }
 
+
 /**
  * Update the user details and role.
  */
@@ -263,6 +262,7 @@ public function updateUser(Request $request, \App\Models\User $user)
         'hotel_id' => $request->hotel_id,
         'role'     => $request->role, // Syncing your manual role column
     ]);
+    
 
     // Use Spatie to update the official role
     $user->syncRoles([$request->role]);
@@ -274,6 +274,7 @@ public function updateUser(Request $request, \App\Models\User $user)
 
     return redirect()->route('users.index')->with('success', 'User updated successfully!');
 }
+
 
 /**
  * Delete a user from the system.
@@ -288,4 +289,51 @@ public function destroyUser(\App\Models\User $user)
     $user->delete();
     return redirect()->route('users.index')->with('success', 'User account removed.');
 }
+
+/**
+ * Start impersonating a user.
+ */
+public function impersonate(User $user)
+{
+    // 1. Security: Use your helper method to ensure only Super Admins can do this
+    if (!auth()->user()->isSuperAdmin()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    // 2. Prevent Super Admin from impersonating themselves
+    if (auth()->id() === $user->id) {
+        return back()->with('error', 'You cannot impersonate yourself.');
+    }
+
+    // 3. Store the current Super Admin ID in the session "secret pocket"
+    session()->put('impersonator_id', auth()->id());
+
+    // 4. Log in as the target user
+    auth()->login($user);
+
+    return redirect()->route('dashboard')->with('success', 'You are now impersonating ' . $user->name);
+}
+
+/**
+ * Stop impersonating and return to the Super Admin account.
+ */
+public function stopImpersonate()
+{
+    // 1. Check if we actually have a Super Admin ID saved
+    $adminId = session()->get('impersonator_id');
+
+    if ($adminId) {
+        // 2. Log back in as the original Super Admin
+        auth()->loginUsingId($adminId);
+
+        // 3. Clear the session pocket
+        session()->forget('impersonator_id');
+
+        return redirect()->route('users.index')->with('success', 'Welcome back, Super Admin!');
+    }
+
+    return redirect()->route('dashboard');
+}
+
+
 }

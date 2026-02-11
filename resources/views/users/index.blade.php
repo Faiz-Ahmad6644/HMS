@@ -68,11 +68,19 @@
                             <td>{{ $user->created_at->format('M d, Y') }}</td>
                             <td class="text-center">
                                 <div class="btn-group">
+                                    {{-- Edit Button --}}
                                     <a href="{{ route('users.edit', $user->id) }}" class="btn btn-sm btn-warning" title="Edit User">
                                         <i class="fas fa-edit"></i>
                                     </a>
+
+                                    {{-- Impersonate Button (Only if Super Admin and not self) --}}
+                                    @if(auth()->user()->isSuperAdmin() && $user->id !== auth()->id())
+                                        <a href="{{ route('admin.impersonate', $user->id) }}" class="btn btn-sm btn-info ml-1" title="Login As User">
+                                            <i class="fas fa-user-secret"></i>
+                                        </a>
+                                    @endif
                                     
-                                    {{-- Prevent Superadmin from deleting themselves --}}
+                                    {{-- Delete Button (Prevent self-deletion) --}}
                                     @if(auth()->id() !== $user->id)
                                         <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');" style="display:inline-block;">
                                             @csrf

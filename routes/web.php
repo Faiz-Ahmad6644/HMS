@@ -39,6 +39,7 @@ Route::middleware('guest')->group(function () {
    
 });
 
+
 /*
 |--------------------------------------------------------------------------
 | Authenticated Routes
@@ -53,6 +54,12 @@ Route::middleware('auth')->group(function () {
     
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // 1. Route to start impersonating (Takes the User ID as a parameter)
+Route::get('/impersonate/{user}', [HotelController::class, 'impersonate'])->name('admin.impersonate');
+
+// 2. Route to stop impersonating and go back
+Route::get('/stop-impersonate', [HotelController::class, 'stopImpersonate'])->name('admin.stopImpersonate');
     
     /*
     |--------------------------------------------------------------------------
@@ -171,6 +178,8 @@ Route::resource('bookings', BookingController::class);
 Route::get('/users/{user}/edit', [HotelController::class, 'editUser'])->name('users.edit');
 Route::put('/users/{user}', [HotelController::class, 'updateUser'])->name('users.update');
 Route::delete('/users/{user}', [HotelController::class, 'destroyUser'])->name('users.destroy');
+
+
 
 
 
