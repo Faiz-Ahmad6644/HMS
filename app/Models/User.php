@@ -60,6 +60,8 @@ class User extends Authenticatable
         return $this->belongsTo(Hotel::class);
     }
 
+    
+
     /**
      * Hotels managed by this user (if hotel admin)
      */

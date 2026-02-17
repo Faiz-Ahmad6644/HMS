@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@yield('title', 'Dashboard') | Hotel Management System</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
   <!-- Font Awesome -->
@@ -330,36 +332,45 @@
           </li>
           @endrole
 
-         @role('admin')
-          <!-- Accounts & Reports -->
-          <li class="nav-item">
-            <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-file-invoice-dollar"></i>
-              <p>
-                Accounts
-                <i class="fas fa-angle-left right"></i>
-              </p>
+         
+          @role('hotel-admin')
+       <li class="nav-item">
+    <a href="#" class="nav-link"> <i class="nav-icon fas fa-file-invoice-dollar"></i>
+        <p>
+            Accounts
+            <i class="fas fa-angle-left right"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <li class="nav-item">
+            <a href="{{ route('accounts.index') }}" class="nav-link">
+                <i class="fas fa-chart-pie nav-icon"></i>
+                <p>Financial Overview</p>
             </a>
-            <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Ledger</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Payments</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Reports</p>
-                </a>
-              </li>
-              @endrole
+        </li>
+
+        <li class="nav-item">
+            <a href="{{ route('accounts.ledger') }}" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>Ledger</p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('accounts.payments') }}" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>Payments</p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('reports.index') }}" class="nav-link">
+                <i class="far fa-circle nav-icon"></i>
+                <p>Reports</p>
+            </a>
+        </li>
+    </ul>
+</li>
+@endrole
+              
             </ul>
           </li>
 
@@ -419,10 +430,13 @@
 
 <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
 <!-- jQuery UI 1.11.4 -->
-<script src="{{ asset('vendor/jquery-ui/jquery-ui.min.js') }}"></script>
+{{-- <script src="{{ asset('vendor/jquery-ui/jquery-ui.min.js') }}"></script> --}}
 <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 <script>
-  $.widget.bridge('uibutton', $.ui.button)
+  if (typeof $.widget !== 'undefined') {
+      $.widget.bridge('uibutton', $.ui.button);
+  }
 </script>
 <!-- Bootstrap 4 -->
 <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
@@ -430,5 +444,6 @@
 <script src="{{ asset('vendor/adminlte/dist/js/adminlte.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 @stack('scripts')
+@yield('js')
 </body>
 </html>

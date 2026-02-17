@@ -79,6 +79,9 @@
                                                 </button>
                                             </form>
                                         @endif
+                                        <a href="{{ route('bookings.show', $booking->id) }}" class="btn btn-info btn-sm">
+    <i class="fas fa-eye"></i> View Details
+</a>
 
                                         {{-- Invoice Button --}}
                                         <a href="{{ route('bookings.invoice', $booking->id) }}" class="btn btn-primary btn-sm shadow-sm" target="_blank">

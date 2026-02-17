@@ -33,4 +33,31 @@ class Booking extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
+/**
+ * Relationship: A booking can have many transactions (ledger entry, payments, etc.)
+ */
+public function transactions()
+{
+    return $this->hasMany(Transaction::class);
+}
+
+/**
+ * Logic: Sum all actual cash payments (ignores the 'pending' ledger entry)
+ */
+public function getTotalPaid()
+{
+    return $this->transactions()
+                ->where('payment_method', '!=', 'pending')
+                ->sum('amount');
+}
+
+/**
+ * Logic: Calculate how much the guest still owes
+ */
+public function getRemainingBalance()
+{
+    return $this->total_price - $this->getTotalPaid();
+}
+
 }
