@@ -104,4 +104,8 @@ class Hotel extends Model
     {
         return $query->where('is_active', true);
     }
+    public function transactions()
+{
+    return $this->hasMany(Transaction::class);
+}
 }

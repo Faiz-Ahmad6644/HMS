@@ -21,7 +21,7 @@ class RoomController extends Controller
 
         return view('rooms.index', compact('rooms'));
     }
-   
+
     public function create()
     {
         if (Auth::user()->isSuperAdmin()) {
@@ -31,6 +31,7 @@ class RoomController extends Controller
         $amenities = Amenity::all();
         return view('rooms.create', compact('amenities'));
     }
+
 
     public function store(Request $request)
     {
@@ -110,6 +111,7 @@ class RoomController extends Controller
             'amenities'   => 'nullable|array',
         ]);
       
+      
 
         $room->update([
             'room_number' => $request->room_number,
@@ -117,6 +119,7 @@ class RoomController extends Controller
             'price'       => $request->price,
             'floor'       => $request->floor,
         ]);
+      
 
         $room->amenities()->sync($request->amenities);
 

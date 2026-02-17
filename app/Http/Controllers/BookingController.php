@@ -11,6 +11,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\BookingConfirmed;
 use Illuminate\Http\Request;
+use App\Models\Transaction;
+
 
 class BookingController extends Controller
 {
@@ -38,7 +40,7 @@ class BookingController extends Controller
     {
         $hotelId = auth()->user()->hotel_id;
         
-        // FETCH ROOMS: This was missing and causing your error
+        
         $rooms = Room::where('hotel_id', $hotelId)
                      ->where('status', 'available')
                      ->get();
@@ -55,7 +57,7 @@ class BookingController extends Controller
      */
 public function store(Request $request)
 {
-    // The validation now looks at the guest_type selection
+    
     $request->validate([
         'room_id' => 'required|exists:rooms,id',
         'guest_type' => 'required|in:existing,new',
@@ -120,10 +122,26 @@ public function confirmStore(Request $request)
         'status'         => 'Confirmed',
     ]);
 
+    // --- STEP 2: AUTO-CREATE LEDGER STARTS HERE ---
+    Transaction::create([
+        'hotel_id'      => $hotelId,
+        'booking_id'    => $booking->id,
+        'customer_id'   => $customer->id,
+        'amount'        => $request->total_price,
+        'type'          => 'credit', 
+        'payment_method'=> 'pending', 
+        'description'   => 'Automated ledger entry for Booking #' . $booking->id,
+        'processed_by'  => auth()->id(),
+    ]);
+    // --- STEP 2: AUTO-CREATE LEDGER ENDS HERE ---
+
     // 3. Update Room Status
     Room::find($request->room_id)->update(['status' => 'booked']);
 
-    // --- EMAIL LOGIC STARTS HERE ---
+    
+
+
+    //Email Logic
     try {
         // We use the email from the $customer object we just found/created
         Mail::to($customer->email)->send(new \App\Mail\BookingConfirmed($booking));
@@ -192,6 +210,26 @@ public function show(Booking $booking)
     $booking->load(['room', 'customer']);
     
     return view('bookings.show', compact('booking'));
+}
+
+public function recordPayment(Request $request, $id)
+{
+    // 1. Find the booking
+    $booking = Booking::findOrFail($id);
+
+    // 2. Save the cash payment into the transactions table
+    Transaction::create([
+        'hotel_id'      => auth()->user()->hotel_id,
+        'booking_id'    => $booking->id,
+        'customer_id'   => $booking->customer_id,
+        'amount'        => $request->amount,
+        'type'          => 'credit', 
+        'payment_method'=> $request->payment_method, // cash, card, or online
+        'description'   => 'Payment received for Booking #' . $booking->id,
+        'processed_by'  => auth()->id(),
+    ]);
+
+    return redirect()->back()->with('success', 'Payment recorded successfully!');
 }
 
 

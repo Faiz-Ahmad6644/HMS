@@ -211,7 +211,7 @@ public function storeUser(Request $request)
         'email'    => 'required|email|unique:users,email',
         'password' => 'required|min:8',
         'hotel_id' => 'required|exists:hotels,id',
-        'role'     => 'required' // New validation for role
+        'role'     => 'required' 
     ]);
 
     $user = User::create([
@@ -219,7 +219,7 @@ public function storeUser(Request $request)
         'email'     => $request->email,
         'password'  => Hash::make($request->password),
         'hotel_id'  => $request->hotel_id,
-        'role'      => $request->role, // Save the selected role (manager or hotel-admin)
+        'role'      => $request->role, 
         'is_active' => 1,
     ]);
 
@@ -334,6 +334,7 @@ public function stopImpersonate()
 
     return redirect()->route('dashboard');
 }
+
 
 
 }
