@@ -11,7 +11,14 @@
     <div class="card card-dark shadow">
         <div class="card-header">
             <h3 class="card-title"><i class="fas fa-users-cog mr-2"></i> All Registered Accounts</h3>
+            
+            <div class="card-tools">
+                <a href="{{ route('users.create') }}" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus-circle"></i> Add New User
+                </a>
+            </div>
         </div>
+
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-striped table-hover mb-0">

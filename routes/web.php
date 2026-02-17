@@ -6,6 +6,7 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\AccountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,10 +49,12 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     
     // Dashboard - Main page after login
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    // Route::get('/dashboard', function () {
+    //     return view('dashboard');
+    // })->name('dashboard');
     
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -60,6 +63,9 @@ Route::get('/impersonate/{user}', [HotelController::class, 'impersonate'])->name
 
 // 2. Route to stop impersonating and go back
 Route::get('/stop-impersonate', [HotelController::class, 'stopImpersonate'])->name('admin.stopImpersonate');
+
+// Inside your existing Route::middleware(['auth'])->group(function () { ...
+Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');
     
     /*
     |--------------------------------------------------------------------------
@@ -179,6 +185,18 @@ Route::get('/users/{user}/edit', [HotelController::class, 'editUser'])->name('us
 Route::put('/users/{user}', [HotelController::class, 'updateUser'])->name('users.update');
 Route::delete('/users/{user}', [HotelController::class, 'destroyUser'])->name('users.destroy');
 
+Route::post('/bookings/{id}/payment', [BookingController::class, 'recordPayment'])->name('bookings.record-payment');
+
+Route::post('/bookings/{id}/payment', [App\Http\Controllers\BookingController::class, 'recordPayment'])->name('bookings.record-payment');
+
+// Reports Route
+Route::get('/accounts/reports', [App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
+
+Route::get('/accounts/reports/download', [App\Http\Controllers\ReportController::class, 'downloadPDF'])->name('reports.download');
+
+// Ledger and Payments Routes
+Route::get('/accounts/ledger', [App\Http\Controllers\ReportController::class, 'ledger'])->name('accounts.ledger');
+Route::get('/accounts/payments', [App\Http\Controllers\ReportController::class, 'payments'])->name('accounts.payments');
 
 
 

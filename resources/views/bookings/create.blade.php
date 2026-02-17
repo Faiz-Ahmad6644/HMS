@@ -19,8 +19,8 @@
                 @endforeach
             </select>
         </div>
-
-        <div class="card card-outline card-info">
+      
+            <div class="card card-outline card-info">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h3 class="card-title">Guest Details</h3>
                 <div class="ml-auto">
@@ -58,6 +58,7 @@
             <div class="col-md-6"><label>Check-in</label><input type="date" name="check_in" class="form-control" required></div>
             <div class="col-md-6"><label>Check-out</label><input type="date" name="check_out" class="form-control" required></div>
         </div>
+        
 
         <button type="submit" class="btn btn-primary mt-4 w-100">Proceed to Confirmation</button>
     </form>
